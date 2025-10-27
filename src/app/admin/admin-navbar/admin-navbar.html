@@ -1,0 +1,10 @@
+<nav class="admin-navbar">
+  <div class="brand">GAME 888</div>
+  <nav class="admin-navbar" *ngIf="isAdminLoggedIn()">
+    <a routerLink="/admin/dashboard" [class.active]="currentRoute === '/admin/dashboard'">Game</a>
+    <a routerLink="/discounts" [class.active]="currentRoute === '/discounts'">Promotion</a>
+    <a routerLink="/ranking" [class.active]="currentRoute === '/ranking'">Ranking</a>
+    <a routerLink="/transactions" routerLinkActive="active">Transaction history</a>
+    <a (click)="logout()"></a>
+  </nav>
+</nav>

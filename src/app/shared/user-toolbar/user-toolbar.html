@@ -1,0 +1,38 @@
+<header class="user-toolbar">
+  <!-- โลโก้ -->
+  <div class="toolbar-left">
+    <h1 class="logo">GAME 888</h1>
+
+    <!-- ปุ่มเมนู -->
+    <nav class="nav-links">
+      <a routerLink="/store-main" routerLinkActive="active" class="nav-item">Home</a>
+      <a routerLink="/library" routerLinkActive="active" class="nav-item">Library</a>
+    </nav>
+  </div>
+
+  <!-- ช่องค้นหา + ไอคอน -->
+  <div class="toolbar-right">
+    <div class="search-bar">
+      <input type="text" placeholder="Search" />
+    </div>
+
+    <div class="icons">
+      <a routerLink="/purchase" class="icon-btn">
+        <i class="fa fa-shopping-cart"></i>
+      </a>
+
+      <!-- โปรไฟล์ผู้ใช้ -->
+      <div class="user-dropdown" (click)="toggleDropdown()" tabindex="0">
+        <img
+          [src]="currentUser?.profile_image || 'assets/default-avatar.png'"
+          alt="User"
+          class="user-avatar"
+        />
+        <div class="dropdown-menu" [class.show]="dropdownOpen">
+          <a routerLink="/profile" class="dropdown-item">โปรไฟล์</a>
+          <button (click)="logout()" class="dropdown-item">ออกจากระบบ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

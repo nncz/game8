@@ -1,0 +1,19 @@
+<div class="admin-login-wrapper">
+  <div class="admin-login-card">
+    <h2>Game888</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div>
+        <input formControlName="email" type="email" placeholder="Username" />
+      </div>
+
+      <div>
+        <input formControlName="password" type="password" placeholder="Password" />
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p>Don’t have an account? <a routerLink="/register">Register</a></p>
+  </div>
+</div>

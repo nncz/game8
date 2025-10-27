@@ -1,0 +1,98 @@
+.register-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #2c2c2c; // พื้นหลังเทาเข้ม
+}
+
+.register-card {
+  background: #550000; // กล่องแดงเข้ม
+  padding: 2rem 2.5rem;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.title {
+  color: #ffea00; // สีเหลืองนีออน
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.profile-image-container {
+  position: relative;
+  margin: 1rem auto;
+  width: 80px;
+  height: 80px;
+}
+
+.profile-label {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.profile-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #771111;
+  object-fit: cover;
+}
+
+.plus-icon {
+  position: absolute;
+  top: 25%;
+  left: 0;
+  right: 0;
+  color: #ffea00;
+  font-size: 2rem;
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 1rem;
+  border: none;
+  border-radius: 3px;
+  background: #7a2525;
+  color: white;
+}
+
+.input::placeholder {
+  color: #ddd;
+}
+
+.btn-register {
+  width: 100%;
+  background: #e6ff00; // สีเหลืองเขียวเรืองแสง
+  border: none;
+  border-radius: 3px;
+  padding: 0.6rem;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-register:hover {
+  background: #f8ff66;
+}
+
+.login-text {
+  margin-top: 1rem;
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+.login-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.9rem;
+}

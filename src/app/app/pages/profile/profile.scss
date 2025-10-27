@@ -1,0 +1,327 @@
+.profile-container {
+  background: #2e2b2b; /* เทาเข้ม */
+  min-height: 100vh;
+  padding: 2rem;
+  color: #fff;
+  font-family: "Arial", sans-serif;
+}
+
+.main-section {
+  background: #550000; /* แดงเข้ม */
+  border-radius: 8px;
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  width: 85%;
+  margin: 0 auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* 🎭 ซ้าย: โปรไฟล์ */
+.left-column {
+  width: 35%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-img {
+  width: 160px;
+  height: 160px;
+  border-radius: 10px;
+  border: 3px solid #e6ff00; /* ✅ เปลี่ยนขอบเหลืองนีออน */
+  object-fit: cover;
+  box-shadow: 0 0 10px rgba(230, 255, 0, 0.5);
+}
+
+.h3 {
+  font-size: 1.6rem;
+  margin: 1rem 0 0.5rem 0;
+  font-weight: bold;
+  color: #fff;
+}
+
+.edit-btn {
+  background: #e6ff00;
+  color: #000;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.edit-btn:hover {
+  background: #fff700;
+  transform: scale(1.05);
+}
+
+/* 💰 ขวา: เติมเงิน + ประวัติ */
+.right-column {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* กล่องยอดเงิน */
+.wallet-balance-card {
+  background: #e6ff00;
+  color: #000;
+  border-radius: 6px;
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(230, 255, 0, 0.3);
+}
+
+/* เติมเงิน */
+.top-up-card {
+  background: #e6ff00;
+  color: #000;
+  border-radius: 6px;
+  padding: 1rem 1.5rem;
+
+  h3 {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+  }
+
+  .amount-grid {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .amount-btn {
+    background: #550000;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+
+    &:hover {
+      background: #7a2525;
+    }
+
+    &.active {
+      background: #fff;
+      color: #000;
+    }
+  }
+
+  .confirmation-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .confirm-btn {
+      background: #550000;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+
+      &:hover {
+        background: #7a2525;
+      }
+    }
+
+    .selected-amount {
+      font-weight: bold;
+    }
+  }
+}
+
+/* ประวัติการทำรายการ */
+.transaction-history-card {
+  background: #ffbcbc;
+  color: #000;
+  border-radius: 6px;
+  padding: 1rem 1.5rem;
+
+  h3 {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+
+  .history-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    font-weight: bold;
+    border-bottom: 1px solid #000;
+    padding-bottom: 0.4rem;
+  }
+
+  .history-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 0.6rem;
+  }
+
+  .history-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: 1px solid #000;
+    padding: 0.4rem 0;
+  }
+}
+
+/* ==================== ✏️ Popup (แก้ไขโปรไฟล์) ==================== */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease-in-out;
+
+  &.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.popup-content {
+  background: #3a0b0b;
+  color: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  width: 420px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(230, 255, 0, 0.4);
+  animation: popupFade 0.3s ease;
+}
+
+.popup-content h3 {
+  color: #e6ff00;
+  margin-bottom: 1rem;
+}
+
+/* ฟอร์มแก้ไข */
+.popup-content .form-group {
+  margin-bottom: 1rem;
+  text-align: left;
+
+  label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #999;
+    background: #2e2b2b;
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
+
+    &:focus {
+      border-color: #e6ff00;
+      box-shadow: 0 0 6px #e6ff00;
+    }
+  }
+}
+
+/* เปลี่ยนรูป */
+.image-upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #550000;
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+
+  &:hover {
+    background: #6a0000;
+  }
+
+  .profile-preview-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e6ff00;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 0 10px rgba(230, 255, 0, 0.5);
+  }
+
+  .upload-text {
+    font-weight: bold;
+    color: #e6ff00;
+  }
+}
+
+/* ปุ่มบันทึก/ยกเลิก */
+.popup-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+
+  .save-btn {
+    background: #e6ff00;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+      background: #fff700;
+    }
+  }
+
+  .cancel-btn {
+    background: #444;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1.2rem;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+      background: #222;
+    }
+  }
+}
+
+/* เอฟเฟกต์เปิด popup */
+@keyframes popupFade {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

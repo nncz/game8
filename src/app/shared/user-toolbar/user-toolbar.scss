@@ -1,0 +1,154 @@
+.user-toolbar {
+  background-color: #550000; /* แดงเข้ม */
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 2rem;
+  height: 65px;
+  font-family: "Arial", sans-serif;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------------------- ฝั่งซ้าย ---------------------- */
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ปุ่มเมนู */
+.nav-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-item {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  transition: 0.3s;
+
+  &:hover {
+    background-color: #000;
+  }
+
+  &.active {
+    background-color: #000;
+    color: #fff;
+  }
+}
+
+/* ---------------------- ช่องค้นหา ---------------------- */
+.search-bar {
+  background: #d9d9d9;
+  border-radius: 25px;
+  padding: 0.3rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 250px;
+  margin-right: 1rem;
+
+  input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 0.9rem;
+    color: #000;
+  }
+
+  input::placeholder {
+    color: #555;
+  }
+}
+
+/* ---------------------- ฝั่งขวา ---------------------- */
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/* ปุ่มรถเข็น */
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #b9b0b0;
+  border-radius: 6px;
+  width: 45px;
+  height: 45px;
+  color: #000;
+  font-size: 1.5rem;
+  transition: 0.3s;
+  cursor: pointer;
+
+  &:hover {
+    background: #e6ff00; /* เหลืองนีออน */
+  }
+
+  i {
+    margin: 0;
+  }
+}
+
+/* ---------------------- โปรไฟล์ผู้ใช้ ---------------------- */
+.user-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.user-dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 55px;
+  background: #3a0b0b;
+  border-radius: 4px;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+
+.dropdown-item {
+  display: block;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  text-align: left;
+  border: none;
+  background: none;
+  width: 100%;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+
+  &:hover {
+    background: #6a0000;
+  }
+}

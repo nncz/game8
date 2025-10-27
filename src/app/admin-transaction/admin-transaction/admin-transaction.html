@@ -1,0 +1,52 @@
+<nav class="navbar">
+  <div class="logo">GAME 888</div>
+  <div class="nav-links">
+    <button>Game</button>
+    <button>Promotion</button>
+    <button>Ranking</button>
+    <button class="active">Transaction history</button>
+  </div>
+  <i class="fa fa-sign-out-alt logout"></i>
+</nav>
+
+<div class="transaction-container">
+  <h2>Transaction history</h2>
+
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="ค้นหาชื่อผู้ใช้"
+      [(ngModel)]="searchTerm"
+      (keyup.enter)="loadTransactions()"
+    />
+    <button (click)="loadTransactions()">ค้นหา</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">⏳ กำลังโหลด...</div>
+
+  <table *ngIf="!loading && transactions.length > 0" class="transaction-table">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Transaction history</th>
+        <th>Price</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of transactions">
+        <td>{{ t.username }}</td>
+        <td>
+          <span *ngIf="t.type === 'purchase'">Buy : {{ t.game_title || '-' }}</span>
+          <span *ngIf="t.type === 'topup'">TopUp</span>
+        </td>
+        <td>\${{ t.amount }}</td>
+        <td>{{ t.date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && transactions.length === 0" class="no-data">
+    ไม่พบข้อมูลธุรกรรม
+  </p>
+</div>

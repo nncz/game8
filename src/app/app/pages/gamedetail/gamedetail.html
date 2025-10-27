@@ -1,0 +1,19 @@
+<div class="game-detail" *ngIf="!loading && game">
+  <div class="header">
+    <img [src]="game.image_url" [alt]="game.title" class="game-image" />
+    <div class="info">
+      <h1>{{ game.title }}</h1>
+      <p class="category">ประเภท: {{ game.category_name }}</p>
+      <p class="release-date">วันวางจำหน่าย: {{ game.release_date | date:'dd/MM/yyyy' }}</p>
+      <p class="price">ราคา: ${{ game.price }}</p>
+      <button class="buy-btn" (click)="buyGame()">🛒 ซื้อเกมนี้</button>
+    </div>
+  </div>
+
+  <div class="description">
+    <h3>รายละเอียดเกม</h3>
+    <p>{{ game.description || 'ไม่มีรายละเอียดเพิ่มเติม' }}</p>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading">⏳ กำลังโหลดข้อมูล...</div>

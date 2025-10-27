@@ -1,0 +1,54 @@
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">GAME 888</div>
+
+  <div class="nav-links">
+    <button class="active" (click)="loadGames()">Home</button>
+    <button>Library</button>
+  </div>
+
+  <!-- 🔍 ช่องค้นหา -->
+  <div class="search-container">
+    <input
+      type="text"
+      placeholder="Search"
+      [(ngModel)]="searchTerm"
+      (keyup.enter)="search()"
+    />
+  </div>
+
+  <div class="icons">
+    <i class="fa fa-shopping-cart" (click)="goToCart()"></i>
+    <i class="fa fa-user" (click)="goToProfile()"></i>
+  </div>
+</nav>
+
+<!-- Content -->
+<div class="content">
+  <h2 class="section-title"><i class="fa fa-star"></i> Best selling</h2>
+
+  <div *ngIf="loading" class="loading">กำลังโหลดข้อมูลเกม...</div>
+
+  <div *ngIf="!loading && games.length === 0" class="no-games">
+    <p>ไม่มีข้อมูลเกมในระบบ</p>
+  </div>
+
+  <div class="game-grid" *ngIf="!loading && games.length > 0">
+    <div
+      class="game-card"
+      *ngFor="let game of games"
+      (click)="goToGameDetail(game.id)"
+    >
+      <img [src]="game.image_url" [alt]="game.title" />
+      <div class="info">
+        <h3>{{ game.title }}</h3>
+        <p class="rank">#{{ game.id }}</p>
+        <p class="price">${{ game.price }}</p>
+        <div class="actions">
+          <button class="buy-btn">Buy Now</button>
+          <i class="fa fa-shopping-cart cart-icon"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

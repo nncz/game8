@@ -1,0 +1,75 @@
+.admin-navbar {
+  background: #550000; /* 🔴 พื้นหลังแดงเข้ม */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0.6rem 2rem;
+  font-family: "Arial", sans-serif;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* โลโก้ซ้าย */
+.admin-navbar .brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-right: 2rem;
+  letter-spacing: 1px;
+}
+
+/* กลุ่มเมนู */
+.admin-navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ลิงก์เมนู */
+.admin-navbar a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+/* hover */
+.admin-navbar a:hover {
+  color: #e6ff00; /* เหลืองนีออน */
+}
+
+/* เมนูที่ active */
+.admin-navbar a.active {
+  color: #e6ff00;
+}
+
+/* ปุ่มออกจากระบบ (ลูกศรขวา) */
+.admin-navbar a:last-child {
+  margin-left: auto;
+  color: #e6ff00;
+  font-size: 1.6rem;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+.admin-navbar a:last-child::after {
+  content: "\2192"; /* → ลูกศรขวา */
+}
+
+.admin-navbar a:last-child:hover {
+  transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .admin-navbar .brand {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+}

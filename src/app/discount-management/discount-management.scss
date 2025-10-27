@@ -1,0 +1,151 @@
+/* 🧱 พื้นหลังหลัก */
+.container {
+  background: #2e2b2b; /* เทาเข้ม */
+  min-height: 100vh;
+  padding: 2rem;
+  color: #fff;
+  font-family: "Arial", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 🔳 กล่อง Promotion */
+.card {
+  width: 90%;
+  background: #3c3333; /* เทาแดงเข้ม */
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+  margin-bottom: 1.5rem;
+
+  h3 {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+  }
+}
+
+/* 🧾 ส่วนหัวของตาราง */
+.list-section {
+  background: #550000; /* แดงเข้ม */
+  padding: 1.5rem;
+  border-radius: 8px;
+  width: 90%;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.6);
+
+  h3 {
+    color: #fff;
+    font-weight: bold;
+    margin-bottom: 1rem;
+  }
+}
+
+/* 🎮 ปุ่ม Add / Edit / Delete */
+.btn {
+  border: none;
+  font-weight: bold;
+  padding: 0.4rem 1.4rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 1rem;
+}
+
+.btn-add {
+  background: #00ff5a; /* เขียว */
+  color: #000;
+  &:hover {
+    background: #5cff9d;
+  }
+}
+
+.btn-edit {
+  background: #e6ff00; /* เหลือง */
+  color: #000;
+  &:hover {
+    background: #faff70;
+  }
+}
+
+.btn-delete {
+  background: #ff2b2b; /* แดง */
+  color: #fff;
+  &:hover {
+    background: #ff6666;
+  }
+}
+
+/* 📋 ตารางโค้ดส่วนลด */
+.games-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  color: #e6ff00; /* เหลืองนีออน */
+
+  thead {
+    color: #fff;
+    font-weight: bold;
+    border-bottom: 2px solid #e6ff00;
+  }
+
+  th,
+  td {
+    padding: 0.8rem 1rem;
+  }
+
+  tr {
+    border-bottom: 1px solid #773333;
+  }
+
+  tr:hover {
+    background: rgba(230, 255, 0, 0.1);
+  }
+}
+
+/* 🧩 แบบฟอร์มสร้าง/แก้ไข */
+.create-section {
+  width: 90%;
+  background: #3c3333;
+  border-radius: 8px;
+  padding: 1.5rem;
+  color: #fff;
+
+  h3 {
+    margin-bottom: 1rem;
+    font-weight: bold;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+
+    input {
+      width: 100%;
+      padding: 0.6rem;
+      border: none;
+      border-radius: 6px;
+      background: #7a2525;
+      color: #fff;
+    }
+
+    .form-text {
+      font-size: 0.8rem;
+      color: #ccc;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+/* 🪟 ปรับ hr ให้เข้ากับธีม */
+hr {
+  width: 90%;
+  border: 0;
+  height: 1px;
+  background: #773333;
+  margin: 2rem 0;
+}
